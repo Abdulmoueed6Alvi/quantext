@@ -1,0 +1,32 @@
+{
+  "name": "quantext",
+  "version": "0.1.0",
+  "description": "Find quantities and units in plain text: \"5 km\", \"$20\", \"25°C\", \"10-15 kg\", \"two and a half hours\". With positions and unit conversion. No dependencies.",
+  "keywords": ["quantity", "units", "measurement", "extract", "parse", "nlp", "text", "quantulum", "currency", "convert"],
+  "author": "Abdul Moueed Alvi",
+  "license": "MIT",
+  "homepage": "https://github.com/Abdulmoueed6Alvi/quantext#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/Abdulmoueed6Alvi/quantext.git" },
+  "bugs": { "url": "https://github.com/Abdulmoueed6Alvi/quantext/issues" },
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/esm/index.d.ts", "default": "./dist/esm/index.js" },
+      "require": { "types": "./dist/cjs/index.d.ts", "default": "./dist/cjs/index.js" }
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "sideEffects": false,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.json && tsc -p tsconfig.cjs.json && node scripts/cjs-package.mjs",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.0"
+  }
+}
